@@ -1,7 +1,35 @@
+# Python
 __pycache__/
+*.pyc
+.pytest_cache/
+
+# Virtual environments
 .venv/
 venv/
+
+# Secrets (API keys for the LLM comparison)
 .env
-*.pyc
+
+# Jupyter
 .ipynb_checkpoints/
-data/raw/
+
+# Data: downloaded on demand by the loader, never committed
+data/
+.cache/
+
+# Models: checkpoints are large, regenerate with the training scripts
+models/
+checkpoints/
+*.pt
+*.bin
+*.safetensors
+wandb/
+
+# App database (local analyses)
+*.sqlite
+*.db
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
