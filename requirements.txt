@@ -1,0 +1,9 @@
+# Phase 1: data loading and exploration
+datasets>=3.0
+pandas>=2.2
+matplotlib>=3.9
+seaborn>=0.13
+jupyter>=1.1
+pyyaml>=6.0
+
+# Later phases add: scikit-learn, torch, transformers, shap, flask, pytest

@@ -16,3 +16,10 @@ This project is my attempt at a tool that reads the fine print for you:
 🚧 Just started, work in progress.
 
 *Not legal advice.*
+
+## Setup
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
