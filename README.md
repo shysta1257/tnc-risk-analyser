@@ -13,7 +13,19 @@ This project is my attempt at a tool that reads the fine print for you:
 3. **App:** paste or upload a policy, then get highlighted clauses, a risk score and advice
 
 ## Status
-🚧 Just started, work in progress.
+- ✅ **Phase 1, data exploration:** dataset loader, label and length analysis, [data card](DATA.md)
+- ⏳ Phase 2, baseline model (TF-IDF + logistic regression)
+- ⏳ Phase 3, transformer models (DistilBERT, LegalBERT)
+- ⏳ Phase 4, LLM comparison
+- ⏳ Phase 5, analysis and explainability
+- ⏳ Phase 6, app
+
+## Phase 1 findings
+- Only **11%** of 9,414 sentences are unfair, so models are judged on per-label F1, not accuracy.
+- Labels are very imbalanced (Limitation of liability 296, Arbitration 44) and some sentences have several labels.
+- **99.5%** of unfair clauses fit in 256 tokens, so the transformers use `max_length = 256`.
+
+![Label distribution](results/figures/label_distribution.png)
 
 *Not legal advice.*
 
@@ -22,4 +34,10 @@ This project is my attempt at a tool that reads the fine print for you:
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+```
+
+## Reproduce
+```bash
+python -m src.data   # download the dataset and print examples
+python -m src.eda    # statistics and figures into results/
 ```
