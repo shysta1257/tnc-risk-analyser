@@ -1,33 +1,17 @@
 # T&C Risk Analyser
 
-Most of us click "I agree" on terms of service, privacy policies and cookie banners without reading them, and some of those clauses can hurt you later (forced arbitration, the company changing terms whenever it wants, broad data sharing, and so on).
+Most of us click "I agree" on terms of service, privacy policies and cookie banners without reading them, and some of those clauses can hurt you later (forced arbitration, the company changing terms whenever it wants, deleting your account without notice). The idea: paste in a policy, and the tool flags the risky clauses, explains them in plain English and gives an overall risk score.
 
-This project is my attempt at a tool that reads the fine print for you:
-- flags risky or unfair clauses and explains them in plain English
-- gives an overall risk score, showing *which* clauses caused it
-- suggests what you could push back on, and whether it's worth accepting
+## Plan
+1. **Data exploration:** load the UNFAIR-ToS dataset (LexGLUE) and study its 8 unfair clause types ✅ loader, analysis and [data card](DATA.md) done
+2. **Baseline:** TF-IDF + logistic regression, scored by one shared evaluation module ✅ evaluation module built
+3. **Fine-tuned transformers:** DistilBERT vs LegalBERT, to see if legal pretraining helps
+4. **LLM comparison:** zero-shot / few-shot LLM on the same test set (precision / recall per clause type)
+5. **Analysis:** error analysis, which words triggered each flag, and the risk score
+6. **App:** paste or upload a policy, then get highlighted clauses, a risk score and advice
+7. **Write-up:** short paper-style report
 
 ## Status
-- ✅ Phase 1, data exploration: dataset loader, label and length analysis, [data card](DATA.md)
-- ⏳ Phase 2, baseline model: evaluation module ✅, TF-IDF + logistic regression next
-- ⏳ Phase 3, transformer models (DistilBERT, LegalBERT)
-- ⏳ Phase 4, LLM comparison
-- ⏳ Phase 5, analysis and explainability
-- ⏳ Phase 6, app
-- ⏳ Phase 7, write-up
-
-## Setup
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-## Reproduce
-```bash
-python -m src.data       # download the dataset and print examples
-python -m src.eda        # statistics and figures into results/
-python -m src.evaluate   # self-check of the evaluation module
-```
+The dataset is loaded and explored, and the evaluation module is built and tested. Next up: the TF-IDF + logistic regression baseline, then fine-tuning DistilBERT and LegalBERT.
 
 *Not legal advice.*
