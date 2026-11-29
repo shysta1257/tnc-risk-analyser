@@ -6,4 +6,7 @@ seaborn>=0.13
 jupyter>=1.1
 pyyaml>=6.0
 
-# Later phases add: scikit-learn, torch, transformers, shap, flask, pytest
+# Tokenizer, used to measure lengths in model tokens
+transformers>=4.46
+
+# Later phases add: scikit-learn, torch, shap, flask, pytest

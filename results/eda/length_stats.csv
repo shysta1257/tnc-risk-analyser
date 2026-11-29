@@ -1,0 +1,17 @@
+,,fair,unfair
+words,count,8382.0,1032.0
+words,mean,31.4,43.1
+words,std,23.3,34.9
+words,min,6.0,6.0
+words,50%,26.0,33.0
+words,95%,72.0,104.4
+words,99%,116.2,194.7
+words,max,441.0,353.0
+tokens,count,8382.0,1032.0
+tokens,mean,37.3,48.6
+tokens,std,26.3,37.4
+tokens,min,8.0,8.0
+tokens,50%,31.0,38.0
+tokens,95%,85.0,112.4
+tokens,99%,136.0,215.8
+tokens,max,478.0,370.0

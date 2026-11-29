@@ -67,6 +67,62 @@ def plot_label_counts(counts: pd.DataFrame, n_unfair: int, path: Path) -> None:
     plt.close(fig)
 
 
+TOKENIZER = "nlpaueb/legal-bert-base-uncased"
+MAX_LENGTH_CANDIDATES = (64, 128, 256, 512)
+
+
+def sentence_lengths(ds) -> pd.DataFrame:
+    """One row per sentence: split, fair/unfair, length in words and in LegalBERT tokens.
+
+    Token length is what matters for transformers: inputs longer than the
+    model's max_length get truncated, so we pick max_length from this data.
+    """
+    from transformers import AutoTokenizer
+
+    tok = AutoTokenizer.from_pretrained(TOKENIZER, cache_dir="data/hf_cache")
+    rows = []
+    for split, data in ds.items():
+        texts = list(data["text"])  # datasets returns a lazy Column; tokenizer needs a list
+        enc = tok(texts, add_special_tokens=True)["input_ids"]
+        for text, labels, ids in zip(data["text"], data["labels"], enc):
+            rows.append({
+                "split": split,
+                "unfair": bool(labels),
+                "words": len(text.split()),
+                "tokens": len(ids),
+            })
+    return pd.DataFrame(rows)
+
+
+def coverage_table(lengths: pd.DataFrame) -> pd.DataFrame:
+    """Share of sentences that fit (are not truncated) at each candidate max_length."""
+    return pd.DataFrame({
+        "max_length": MAX_LENGTH_CANDIDATES,
+        "pct_all_fit": [100 * (lengths["tokens"] <= m).mean() for m in MAX_LENGTH_CANDIDATES],
+        "pct_unfair_fit": [100 * (lengths.loc[lengths["unfair"], "tokens"] <= m).mean()
+                           for m in MAX_LENGTH_CANDIDATES],
+    }).round(2)
+
+
+def plot_lengths(lengths: pd.DataFrame, path: Path) -> None:
+    """Histogram of token lengths for fair vs unfair sentences (density, so the
+    much smaller unfair group stays visible)."""
+    df = lengths.assign(group=lengths["unfair"].map({True: "Unfair", False: "Fair"}))
+    fig, ax = plt.subplots(figsize=(9, 5))
+    sns.histplot(data=df, x="tokens", hue="group", stat="density", common_norm=False,
+                 bins=60, binrange=(0, 300), element="step", ax=ax,
+                 palette={"Fair": "#9aa5b1", "Unfair": "#c0392b"})
+    for m in (128, 256):
+        ax.axvline(m, ls="--", lw=1, color="black")
+        ax.text(m + 3, ax.get_ylim()[1] * 0.9, f"max_length={m}", fontsize=9)
+    ax.set_xlabel("Sentence length (LegalBERT tokens, clipped at 300)")
+    ax.set_title("UNFAIR-ToS: sentence length, fair vs unfair")
+    sns.despine()
+    fig.tight_layout()
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+
+
 def count_unfair_sentences(ds) -> int:
     """Number of sentences with at least one unfair label."""
     return sum(1 for data in ds.values() for labels in data["labels"] if labels)
@@ -92,3 +148,20 @@ if __name__ == "__main__":
                    "unfair_sentences": int(n_unfair)}, f, indent=2)
     plot_label_counts(counts, n_unfair, FIG_DIR / "label_distribution.png")
     print(f"\nSaved {FIG_DIR / 'label_distribution.png'}")
+
+    # --- Sentence lengths -------------------------------------------------
+    lengths = sentence_lengths(ds)
+    stats = lengths.groupby("unfair")[["words", "tokens"]].describe(
+        percentiles=[0.5, 0.95, 0.99]).T.round(1)
+    stats.columns = ["fair", "unfair"]
+    coverage = coverage_table(lengths)
+
+    print("\nSentence length (words / LegalBERT tokens):\n")
+    print(stats.to_string())
+    print("\nShare of sentences that fit without truncation:\n")
+    print(coverage.to_string(index=False))
+
+    stats.to_csv(STATS_DIR / "length_stats.csv")
+    coverage.to_csv(STATS_DIR / "max_length_coverage.csv", index=False)
+    plot_lengths(lengths, FIG_DIR / "sentence_lengths.png")
+    print(f"\nSaved {FIG_DIR / 'sentence_lengths.png'}")
