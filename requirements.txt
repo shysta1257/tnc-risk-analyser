@@ -9,4 +9,7 @@ pyyaml>=6.0
 # Tokenizer, used to measure lengths in model tokens
 transformers>=4.46
 
-# Later phases add: scikit-learn, torch, shap, flask, pytest
+# Phase 2: baseline model and evaluation metrics
+scikit-learn>=1.5
+
+# Later phases add: torch, shap, flask, pytest
