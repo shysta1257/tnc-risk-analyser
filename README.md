@@ -1,33 +1,50 @@
-# T&C Risk Analyzer
+# T&C Risk Analyser
 
-Most of us click "I agree" on terms of service, privacy policies and cookie banners without reading them, and some of those clauses can hurt you later (forced arbitration, the company changing terms whenever it wants, broad data sharing, and so on).
+Most of us click "I agree" on terms of service, privacy policies and cookie banners without reading them, and some of those clauses can hurt you later (forced arbitration, the company changing terms whenever it wants, deleting your account without notice, and so on).
 
-This project is my attempt at a tool that reads the fine print for you:
-- flags risky or unfair clauses and explains them in plain English
+This project builds a tool that reads the fine print for you:
+- flags potentially unfair clauses and explains them in plain English
 - gives an overall risk score, showing *which* clauses caused it
-- suggests what you could push back on, and whether it's worth accepting
+- suggests what you could push back on
 
-## Plan
-1. **Baseline model:** fine-tune a small transformer (DistilBERT / LegalBERT) on the UNFAIR-ToS dataset (LexGLUE) to classify unfair clause types
-2. **LLM comparison:** compare it with a zero-shot / few-shot LLM on the same test set (precision / recall per clause type)
-3. **App:** paste or upload a policy, then get highlighted clauses, a risk score and advice
+It is also a research comparison: **does a fine-tuned legal model still beat a general-purpose LLM at spotting unfair clauses?** The clause types follow EU consumer law (Unfair Contract Terms Directive 93/13/EEC). See the [data card](DATA.md).
 
-## Status
-- ✅ **Phase 1, data exploration:** dataset loader, label and length analysis, [data card](DATA.md)
-- ⏳ Phase 2, baseline model (TF-IDF + logistic regression)
-- ⏳ Phase 3, transformer models (DistilBERT, LegalBERT)
-- ⏳ Phase 4, LLM comparison
-- ⏳ Phase 5, analysis and explainability
-- ⏳ Phase 6, app
+## Progress
 
-## Phase 1 findings
-- Only **11%** of 9,414 sentences are unfair, so models are judged on per-label F1, not accuracy.
-- Labels are very imbalanced (Limitation of liability 296, Arbitration 44) and some sentences have several labels.
-- **99.5%** of unfair clauses fit in 256 tokens, so the transformers use `max_length = 256`.
+| Phase | What | Status |
+|---|---|---|
+| 1 | Data exploration: loader, label and length analysis, [data card](DATA.md) | ✅ Done |
+| 2 | Baseline: shared evaluation module, TF-IDF + Logistic Regression | 🔨 Evaluation module done, model next |
+| 3 | Fine-tuned transformers: DistilBERT vs LegalBERT, 3 seeds | Planned |
+| 4 | LLM comparison: zero-shot and few-shot on the same test set | Planned |
+| 5 | Error analysis, explainability (SHAP), risk score design | Planned |
+| 6 | App: Flask API + web page, local first, then deployed | Planned |
+| 7 | Write-up: short paper-style report | Planned |
+
+## What's built so far
+- **`src/data.py`** loads UNFAIR-ToS (LexGLUE): 9,414 sentences from the terms of 50 online platforms, 8 types of unfair clause.
+- **`src/eda.py`** produces label counts, sentence-length statistics, example clauses per label and figures (saved in `results/`).
+- **`src/evaluate.py`** is one shared scorer for every model: per-label precision / recall / F1, macro and micro averages, and a LexGLUE-style view, so all comparisons are like for like.
+- **[DATA.md](DATA.md)** explains each clause type in plain English, maps it to EU law, and lists the dataset's limitations.
+
+## Findings so far
+- Only **11%** of sentences are unfair, so accuracy is meaningless. Models are judged on per-label and macro F1.
+- Labels are very imbalanced (Limitation of liability 296 examples, Arbitration 44) and some sentences have several labels, so this is multi-label classification.
+- **99.5%** of unfair clauses fit in 256 tokens, so the transformers will use `max_length = 256`.
 
 ![Label distribution](results/figures/label_distribution.png)
 
-*Not legal advice.*
+## Project structure
+```
+src/        data loading, analysis, evaluation (models come next)
+results/    figures and statistics produced by the scripts
+DATA.md     data card
+configs/    experiment configs (Phase 3)
+notebooks/  error analysis (Phase 5)
+app/        Flask API and web page (Phase 6)
+tests/      pytest tests
+report/     write-up (Phase 7)
+```
 
 ## Setup
 ```bash
@@ -38,6 +55,9 @@ pip install -r requirements.txt
 
 ## Reproduce
 ```bash
-python -m src.data   # download the dataset and print examples
-python -m src.eda    # statistics and figures into results/
+python -m src.data       # download the dataset and print examples
+python -m src.eda        # statistics and figures into results/
+python -m src.evaluate   # self-check of the evaluation module
 ```
+
+*Not legal advice.*
