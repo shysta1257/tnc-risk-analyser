@@ -123,6 +123,45 @@ def plot_lengths(lengths: pd.DataFrame, path: Path) -> None:
     plt.close(fig)
 
 
+SEED = 42
+EXAMPLES_PER_LABEL = 3
+
+
+def label_examples(ds, k: int = EXAMPLES_PER_LABEL, seed: int = SEED) -> dict[str, list[str]]:
+    """Pick k example sentences per label from the training split.
+
+    Prefers sentences with only that one label (clearest illustration) and
+    under 60 words (readable), sampled with a fixed seed so the output is
+    reproducible.
+    """
+    import random
+
+    rng = random.Random(seed)
+    names = label_names(ds)
+    train = ds["train"]
+    texts, all_labels = list(train["text"]), list(train["labels"])
+    examples = {}
+    for i, name in enumerate(names):
+        pool = [t.strip() for t, ls in zip(texts, all_labels)
+                if ls == [i] and len(t.split()) < 60]
+        examples[name] = rng.sample(pool, min(k, len(pool)))
+    return examples
+
+
+def write_examples_markdown(examples: dict[str, list[str]], path: Path) -> None:
+    lines = ["# UNFAIR-ToS: example clauses per label",
+             "",
+             f"{EXAMPLES_PER_LABEL} single-label training sentences per label, "
+             f"sampled with seed {SEED} by `python -m src.eda`.",
+             ""]
+    for name, sents in examples.items():
+        lines.append(f"## {name}")
+        lines.append("")
+        lines += [f"- {s}" for s in sents]
+        lines.append("")
+    path.write_text("\n".join(lines))
+
+
 def count_unfair_sentences(ds) -> int:
     """Number of sentences with at least one unfair label."""
     return sum(1 for data in ds.values() for labels in data["labels"] if labels)
@@ -165,3 +204,8 @@ if __name__ == "__main__":
     coverage.to_csv(STATS_DIR / "max_length_coverage.csv", index=False)
     plot_lengths(lengths, FIG_DIR / "sentence_lengths.png")
     print(f"\nSaved {FIG_DIR / 'sentence_lengths.png'}")
+
+    # --- Example clauses per label -----------------------------------------
+    examples = label_examples(ds)
+    write_examples_markdown(examples, STATS_DIR / "label_examples.md")
+    print(f"Saved {STATS_DIR / 'label_examples.md'}")
