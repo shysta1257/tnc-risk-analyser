@@ -1,7 +1,7 @@
 """TF-IDF + one-vs-rest logistic regression baseline.
 
-Trains on the train split and scores on validation with the shared
-evaluation module. One binary classifier per unfair label, with
+Trains on the train split, scores on validation and test with the shared
+evaluation module, and saves the test scores to results/baseline.json. One binary classifier per unfair label, with
 class_weight="balanced" because unfair clauses are rare (~11%).
 
 Usage:
@@ -14,9 +14,10 @@ from sklearn.multiclass import OneVsRestClassifier
 from sklearn.pipeline import Pipeline
 
 from src.data import label_names, load_unfair_tos
-from src.evaluate import evaluate, format_report, to_multi_hot
+from src.evaluate import evaluate, format_report, save_results, to_multi_hot
 
 SEED = 42
+RESULTS_PATH = "results/baseline.json"
 
 
 def build_model(seed: int = SEED) -> Pipeline:
@@ -38,7 +39,13 @@ if __name__ == "__main__":
     x_train, y_train = split_xy(ds, "train", len(names))
     x_val, y_val = split_xy(ds, "validation", len(names))
 
+    x_test, y_test = split_xy(ds, "test", len(names))
+
     model = build_model().fit(x_train, y_train)
-    results = evaluate(y_val, model.predict(x_val), names)
-    print("TF-IDF + LogReg, validation split\n")
-    print(format_report(results))
+    for split, x, y in (("validation", x_val, y_val), ("test", x_test, y_test)):
+        results = evaluate(y, model.predict(x), names)
+        print(f"TF-IDF + LogReg, {split} split\n")
+        print(format_report(results) + "\n")
+
+    save_results(results, RESULTS_PATH, model="tfidf_logreg", seed=SEED, split="test")
+    print(f"Saved test results to {RESULTS_PATH}")
