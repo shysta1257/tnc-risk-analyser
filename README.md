@@ -4,7 +4,7 @@ Most of us click "I agree" on terms of service, privacy policies and cookie bann
 
 ## Plan
 1. **Data exploration:** load the UNFAIR-ToS dataset (LexGLUE) and study its 8 unfair clause types ✅ loader, analysis and [data card](DATA.md) done
-2. **Baseline:** TF-IDF + logistic regression, scored by one shared evaluation module ✅ done: test macro-F1 0.69 on the 8 unfair labels (0.72 LexGLUE-style with Fair), [per-label chart](results/figures/baseline_per_label.png)
+2. **Baseline:** TF-IDF + logistic regression, scored by one shared evaluation module ✅ baseline scored on validation and test, per-label chart done
 3. **Fine-tuned transformers:** DistilBERT vs LegalBERT, to see if legal pretraining helps
 4. **LLM comparison:** zero-shot / few-shot LLM on the same test set (precision / recall per clause type)
 5. **Analysis:** error analysis, which words triggered each flag, and the risk score
@@ -12,8 +12,6 @@ Most of us click "I agree" on terms of service, privacy policies and cookie bann
 7. **Write-up:** short paper-style report
 
 ## Status
-Phases 1 and 2 are done. The TF-IDF + logistic regression baseline reaches 0.69 macro-F1 on the test split. Recall is high (0.74–1.00) but precision is low, worst on Content removal (0.31), so the baseline over-flags. Next up: fine-tuning DistilBERT and LegalBERT (phase 3).
-
-![Baseline per-label scores](results/figures/baseline_per_label.png)
+The dataset is explored and the TF-IDF + logistic regression baseline is trained, scored on the test split and charted per label, so phase 2 is complete. Next up: a YAML-driven fine-tuning script for the transformers.
 
 *Not legal advice.*
