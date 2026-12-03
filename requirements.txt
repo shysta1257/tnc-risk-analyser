@@ -12,4 +12,7 @@ transformers>=4.46
 # Phase 2: baseline model and evaluation metrics
 scikit-learn>=1.5
 
-# Later phases add: torch, shap, flask, pytest
+# Phase 3: fine-tuning transformers
+torch>=2.5
+
+# Later phases add: shap, flask, pytest
