@@ -33,3 +33,6 @@ wandb/
 .DS_Store
 .vscode/
 .idea/
+
+# Training logs
+logs/

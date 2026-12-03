@@ -5,13 +5,13 @@ Most of us click "I agree" on terms of service, privacy policies and cookie bann
 ## Plan
 1. **Data exploration:** load the UNFAIR-ToS dataset (LexGLUE) and study its 8 unfair clause types ✅ loader, analysis and [data card](DATA.md) done
 2. **Baseline:** TF-IDF + logistic regression, scored by one shared evaluation module ✅ baseline scored on validation and test, per-label chart done
-3. **Fine-tuned transformers:** DistilBERT vs LegalBERT, to see if legal pretraining helps
+3. **Fine-tuned transformers:** DistilBERT vs LegalBERT, to see if legal pretraining helps ✅ fine-tuning script built, DistilBERT trained and scored (one seed)
 4. **LLM comparison:** zero-shot / few-shot LLM on the same test set (precision / recall per clause type)
 5. **Analysis:** error analysis, which words triggered each flag, and the risk score
 6. **App:** paste or upload a policy, then get highlighted clauses, a risk score and advice
 7. **Write-up:** short paper-style report
 
 ## Status
-The dataset is explored and the TF-IDF + logistic regression baseline is trained, scored on the test split and charted per label, so phase 2 is complete. Next up: a YAML-driven fine-tuning script for the transformers.
+A YAML-driven fine-tuning script trains transformers with a class-weighted loss and per-label thresholds tuned on validation, and DistilBERT has been trained and scored on the test split. Next up: LegalBERT, then three seeds per model for a fair comparison.
 
 *Not legal advice.*
