@@ -1,0 +1,11 @@
+# LegalBERT fine-tuning on UNFAIR-ToS. Run: python -m src.finetune --config configs/legalbert.yaml
+name: legalbert
+model: nlpaueb/legal-bert-base-uncased   # pretrained on EU and US legal text
+max_length: 256                  # covers 99.5% of unfair sentences (see DATA.md)
+batch_size: 16
+epochs: 5
+learning_rate: 3.0e-5
+weight_decay: 0.01
+warmup_ratio: 0.1
+pos_weight: sqrt                 # class weights in the loss: none | sqrt | full (neg/pos per label)
+seeds: [42, 43, 44]
