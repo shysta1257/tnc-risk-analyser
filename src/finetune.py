@@ -29,7 +29,7 @@ from transformers import (AutoModelForSequenceClassification, AutoTokenizer,
 from src.data import label_names, load_unfair_tos
 from src.evaluate import evaluate, format_report, save_results, to_multi_hot
 
-THRESHOLD_GRID = np.round(np.arange(0.05, 0.96, 0.05), 2)
+THRESHOLD_GRID = np.round(np.arange(0.02, 0.99, 0.02), 2)
 
 
 def set_seed(seed: int) -> None:
