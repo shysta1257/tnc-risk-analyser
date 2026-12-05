@@ -1,0 +1,498 @@
+{
+  "split": "test",
+  "validation": {
+    "n_sentences": 2275,
+    "unfair_labels": {
+      "per_label": {
+        "Limitation of liability": {
+          "precision": 0.6506024096385542,
+          "recall": 0.8059701492537313,
+          "f1": 0.72,
+          "support": 67
+        },
+        "Unilateral termination": {
+          "precision": 0.7391304347826086,
+          "recall": 0.864406779661017,
+          "f1": 0.796875,
+          "support": 59
+        },
+        "Unilateral change": {
+          "precision": 0.6388888888888888,
+          "recall": 0.8214285714285714,
+          "f1": 0.71875,
+          "support": 28
+        },
+        "Content removal": {
+          "precision": 0.8695652173913043,
+          "recall": 0.625,
+          "f1": 0.7272727272727273,
+          "support": 32
+        },
+        "Contract by using": {
+          "precision": 0.7619047619047619,
+          "recall": 0.8888888888888888,
+          "f1": 0.8205128205128205,
+          "support": 18
+        },
+        "Choice of law": {
+          "precision": 0.9375,
+          "recall": 0.8333333333333334,
+          "f1": 0.8823529411764706,
+          "support": 18
+        },
+        "Jurisdiction": {
+          "precision": 0.85,
+          "recall": 0.9444444444444444,
+          "f1": 0.8947368421052632,
+          "support": 18
+        },
+        "Arbitration": {
+          "precision": 0.8333333333333334,
+          "recall": 0.5555555555555556,
+          "f1": 0.6666666666666666,
+          "support": 9
+        }
+      },
+      "macro": {
+        "precision": 0.7851156307424314,
+        "recall": 0.7923784653206928,
+        "f1": 0.7783958747167435
+      },
+      "micro": {
+        "precision": 0.7335766423357665,
+        "recall": 0.8072289156626506,
+        "f1": 0.768642447418738
+      }
+    },
+    "with_fair": {
+      "per_label": {
+        "Limitation of liability": {
+          "precision": 0.6506024096385542,
+          "recall": 0.8059701492537313,
+          "f1": 0.72,
+          "support": 67
+        },
+        "Unilateral termination": {
+          "precision": 0.7391304347826086,
+          "recall": 0.864406779661017,
+          "f1": 0.796875,
+          "support": 59
+        },
+        "Unilateral change": {
+          "precision": 0.6388888888888888,
+          "recall": 0.8214285714285714,
+          "f1": 0.71875,
+          "support": 28
+        },
+        "Content removal": {
+          "precision": 0.8695652173913043,
+          "recall": 0.625,
+          "f1": 0.7272727272727273,
+          "support": 32
+        },
+        "Contract by using": {
+          "precision": 0.7619047619047619,
+          "recall": 0.8888888888888888,
+          "f1": 0.8205128205128205,
+          "support": 18
+        },
+        "Choice of law": {
+          "precision": 0.9375,
+          "recall": 0.8333333333333334,
+          "f1": 0.8823529411764706,
+          "support": 18
+        },
+        "Jurisdiction": {
+          "precision": 0.85,
+          "recall": 0.9444444444444444,
+          "f1": 0.8947368421052632,
+          "support": 18
+        },
+        "Arbitration": {
+          "precision": 0.8333333333333334,
+          "recall": 0.5555555555555556,
+          "f1": 0.6666666666666666,
+          "support": 9
+        },
+        "Fair (no label)": {
+          "precision": 0.9856222112047596,
+          "recall": 0.9721271393643032,
+          "f1": 0.9788281634662728,
+          "support": 2045
+        }
+      },
+      "macro": {
+        "precision": 0.8073941396826901,
+        "recall": 0.8123505402144272,
+        "f1": 0.8006661290222468
+      },
+      "micro": {
+        "precision": 0.9554779572239197,
+        "recall": 0.9542284219703574,
+        "f1": 0.9548527808069793
+      }
+    },
+    "confusion": {
+      "Limitation of liability": [
+        [
+          2179,
+          29
+        ],
+        [
+          13,
+          54
+        ]
+      ],
+      "Unilateral termination": [
+        [
+          2198,
+          18
+        ],
+        [
+          8,
+          51
+        ]
+      ],
+      "Unilateral change": [
+        [
+          2234,
+          13
+        ],
+        [
+          5,
+          23
+        ]
+      ],
+      "Content removal": [
+        [
+          2240,
+          3
+        ],
+        [
+          12,
+          20
+        ]
+      ],
+      "Contract by using": [
+        [
+          2252,
+          5
+        ],
+        [
+          2,
+          16
+        ]
+      ],
+      "Choice of law": [
+        [
+          2256,
+          1
+        ],
+        [
+          3,
+          15
+        ]
+      ],
+      "Jurisdiction": [
+        [
+          2254,
+          3
+        ],
+        [
+          1,
+          17
+        ]
+      ],
+      "Arbitration": [
+        [
+          2265,
+          1
+        ],
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    "at_0.5": {
+      "precision": 0.5904408931446975,
+      "recall": 0.8574339762045302,
+      "f1": 0.6877479750851969
+    }
+  },
+  "model": "legalbert",
+  "hf_model": "nlpaueb/legal-bert-base-uncased",
+  "seed": 43,
+  "best_epoch": 3,
+  "thresholds": {
+    "Limitation of liability": 0.82,
+    "Unilateral termination": 0.88,
+    "Unilateral change": 0.86,
+    "Content removal": 0.9,
+    "Contract by using": 0.96,
+    "Choice of law": 0.24,
+    "Jurisdiction": 0.86,
+    "Arbitration": 0.94
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.33921421108218286,
+      "val_macro_f1": 0.6938370502182323
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.11202505682837326,
+      "val_macro_f1": 0.7532933738941133
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.06276463803625262,
+      "val_macro_f1": 0.7783958747167435
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.037731699003552686,
+      "val_macro_f1": 0.7676044768784707
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.026816307381333816,
+      "val_macro_f1": 0.7777062195655953
+    }
+  ],
+  "config": {
+    "name": "legalbert",
+    "model": "nlpaueb/legal-bert-base-uncased",
+    "max_length": 256,
+    "batch_size": 16,
+    "epochs": 5,
+    "learning_rate": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "pos_weight": "sqrt",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  "n_sentences": 1607,
+  "unfair_labels": {
+    "per_label": {
+      "Limitation of liability": {
+        "precision": 0.717948717948718,
+        "recall": 0.7368421052631579,
+        "f1": 0.7272727272727273,
+        "support": 38
+      },
+      "Unilateral termination": {
+        "precision": 0.8095238095238095,
+        "recall": 0.8947368421052632,
+        "f1": 0.85,
+        "support": 38
+      },
+      "Unilateral change": {
+        "precision": 0.7692307692307693,
+        "recall": 0.7894736842105263,
+        "f1": 0.7792207792207793,
+        "support": 38
+      },
+      "Content removal": {
+        "precision": 0.6666666666666666,
+        "recall": 0.7692307692307693,
+        "f1": 0.7142857142857143,
+        "support": 13
+      },
+      "Contract by using": {
+        "precision": 1.0,
+        "recall": 0.7391304347826086,
+        "f1": 0.85,
+        "support": 23
+      },
+      "Choice of law": {
+        "precision": 0.8666666666666667,
+        "recall": 1.0,
+        "f1": 0.9285714285714286,
+        "support": 13
+      },
+      "Jurisdiction": {
+        "precision": 0.9375,
+        "recall": 0.9375,
+        "f1": 0.9375,
+        "support": 16
+      },
+      "Arbitration": {
+        "precision": 0.8571428571428571,
+        "recall": 0.8571428571428571,
+        "f1": 0.8571428571428571,
+        "support": 7
+      }
+    },
+    "macro": {
+      "precision": 0.8280849358974359,
+      "recall": 0.8405070865918979,
+      "f1": 0.8304991883116883
+    },
+    "micro": {
+      "precision": 0.8052631578947368,
+      "recall": 0.8225806451612904,
+      "f1": 0.8138297872340425
+    }
+  },
+  "with_fair": {
+    "per_label": {
+      "Limitation of liability": {
+        "precision": 0.717948717948718,
+        "recall": 0.7368421052631579,
+        "f1": 0.7272727272727273,
+        "support": 38
+      },
+      "Unilateral termination": {
+        "precision": 0.8095238095238095,
+        "recall": 0.8947368421052632,
+        "f1": 0.85,
+        "support": 38
+      },
+      "Unilateral change": {
+        "precision": 0.7692307692307693,
+        "recall": 0.7894736842105263,
+        "f1": 0.7792207792207793,
+        "support": 38
+      },
+      "Content removal": {
+        "precision": 0.6666666666666666,
+        "recall": 0.7692307692307693,
+        "f1": 0.7142857142857143,
+        "support": 13
+      },
+      "Contract by using": {
+        "precision": 1.0,
+        "recall": 0.7391304347826086,
+        "f1": 0.85,
+        "support": 23
+      },
+      "Choice of law": {
+        "precision": 0.8666666666666667,
+        "recall": 1.0,
+        "f1": 0.9285714285714286,
+        "support": 13
+      },
+      "Jurisdiction": {
+        "precision": 0.9375,
+        "recall": 0.9375,
+        "f1": 0.9375,
+        "support": 16
+      },
+      "Arbitration": {
+        "precision": 0.8571428571428571,
+        "recall": 0.8571428571428571,
+        "f1": 0.8571428571428571,
+        "support": 7
+      },
+      "Fair (no label)": {
+        "precision": 0.9832285115303984,
+        "recall": 0.9804878048780488,
+        "f1": 0.9818562456385206,
+        "support": 1435
+      }
+    },
+    "macro": {
+      "precision": 0.845323110967765,
+      "recall": 0.8560604997348036,
+      "f1": 0.8473166391257808
+    },
+    "micro": {
+      "precision": 0.9623689080814312,
+      "recall": 0.9623689080814312,
+      "f1": 0.9623689080814312
+    }
+  },
+  "confusion": {
+    "Limitation of liability": [
+      [
+        1558,
+        11
+      ],
+      [
+        10,
+        28
+      ]
+    ],
+    "Unilateral termination": [
+      [
+        1561,
+        8
+      ],
+      [
+        4,
+        34
+      ]
+    ],
+    "Unilateral change": [
+      [
+        1560,
+        9
+      ],
+      [
+        8,
+        30
+      ]
+    ],
+    "Content removal": [
+      [
+        1589,
+        5
+      ],
+      [
+        3,
+        10
+      ]
+    ],
+    "Contract by using": [
+      [
+        1584,
+        0
+      ],
+      [
+        6,
+        17
+      ]
+    ],
+    "Choice of law": [
+      [
+        1592,
+        2
+      ],
+      [
+        0,
+        13
+      ]
+    ],
+    "Jurisdiction": [
+      [
+        1590,
+        1
+      ],
+      [
+        1,
+        15
+      ]
+    ],
+    "Arbitration": [
+      [
+        1599,
+        1
+      ],
+      [
+        1,
+        6
+      ]
+    ]
+  },
+  "at_0.5": {
+    "precision": 0.6250512338833475,
+    "recall": 0.8918308522141474,
+    "f1": 0.7176854817977542
+  }
+}
