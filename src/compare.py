@@ -20,10 +20,10 @@ def load_runs() -> pd.DataFrame:
     rows = []
     for path in sorted(RESULTS.glob("*.json")):
         m = re.fullmatch(r"(.+)_seed(\d+)", path.stem)
-        if not (m or path.stem == "baseline"):
+        if not (m or path.stem == "baseline" or path.stem.startswith("llm_")):
             continue
         res = json.loads(path.read_text())
-        row = {"model": m.group(1) if m else "tfidf_logreg", "seed": int(m.group(2)) if m else None}
+        row = {"model": m.group(1) if m else res.get("model", "tfidf_logreg"), "seed": int(m.group(2)) if m else None}
         macro = res["unfair_labels"]["macro"]
         row.update(macro_p=macro["precision"], macro_r=macro["recall"], macro_f1=macro["f1"])
         row.update({k: v["f1"] for k, v in res["unfair_labels"]["per_label"].items()})

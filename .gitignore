@@ -36,3 +36,4 @@ wandb/
 
 # Training logs
 logs/
+results/llm_cache/

@@ -16,3 +16,6 @@ scikit-learn>=1.5
 torch>=2.5
 
 # Later phases add: shap, flask, pytest
+
+# Phase 4: LLM comparison
+anthropic>=2.17
