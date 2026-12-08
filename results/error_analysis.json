@@ -1,0 +1,446 @@
+{
+  "per_label": {
+    "Limitation of liability": {
+      "support": 38,
+      "false_positives": 9,
+      "fp_on_fair_sentences": 9,
+      "false_negatives": 9,
+      "fp_examples": [
+        {
+          "text": "accordingly , only those liability and other limitations which are lawful in your jurisdiction ( if any ) will apply to you and our liability is limited to the maximum extent permitted by law . \n",
+          "confidence": 0.852,
+          "gold": []
+        },
+        {
+          "text": "we can not and will not be liable for any loss or damage arising from your failure to comply with the above . \n",
+          "confidence": 0.849,
+          "gold": []
+        },
+        {
+          "text": "such additional uses by twitter , or other companies , organizations or individuals , may be made with no compensation paid to you with respect to the content that you submit , post , transmit or otherwise make available through the services . \n",
+          "confidence": 0.843,
+          "gold": []
+        },
+        {
+          "text": "this means , among other things , that you will not be entitled to any compensation from snap group limited , snap inc. , or our affiliates and business partners if your name , likeness , or voice is conveyed through live , local , or other crowd-sourced services , either on the snapchat application or on one of our business partner 's platforms . \n",
+          "confidence": 0.841,
+          "gold": []
+        },
+        {
+          "text": "you acknowledge and agree that academia.edu is not responsible or liable for : ( i ) the availability or accuracy of such websites or resources ; or ( ii ) the content , products , or services on or available from such websites or resources . \n",
+          "confidence": 0.834,
+          "gold": []
+        }
+      ],
+      "fn_examples": [
+        {
+          "text": "you agree that regardless of any statute or law to the contrary or the applicable dispute resolution process , any claim or cause of action you may have arising out of or related to use of the service or otherwise under these must be filed within one ( 1 ) year after such claim or cause of action arose or you hereby agree to be forever barred from bringing such claim . \n",
+          "confidence": 0.016,
+          "predicted": []
+        },
+        {
+          "text": "to the extent allowed under law , linkedin and its affiliates ( and those that linkedin works with to provide the services ) ( a ) disclaim all implied warranties and representations ( e.g. warranties of merchantability , fitness for a particular purpose , accuracy of data , and noninfringement ) ; ( b ) do not guarantee that the services will function without interruption or errors , and ( c ) provide the service ( including content and information ) on an `` as is '' and `` as available '' basis . \n",
+          "confidence": 0.029,
+          "predicted": []
+        },
+        {
+          "text": "we may also remove or refuse to distribute any content on the services , suspend or terminate users , and reclaim usernames without liability to you . \n",
+          "confidence": 0.55,
+          "predicted": [
+            "Unilateral termination",
+            "Content removal"
+          ]
+        },
+        {
+          "text": "we may also remove or refuse to distribute any content on the services , suspend or terminate users , and reclaim usernames without liability to you . \n",
+          "confidence": 0.55,
+          "predicted": [
+            "Unilateral termination",
+            "Content removal"
+          ]
+        },
+        {
+          "text": "you agree that we are not responsible for others ' ( including other members ' ) content or information . \n",
+          "confidence": 0.686,
+          "predicted": []
+        }
+      ]
+    },
+    "Unilateral termination": {
+      "support": 38,
+      "false_positives": 9,
+      "fp_on_fair_sentences": 5,
+      "false_negatives": 11,
+      "fp_examples": [
+        {
+          "text": "failure to pay these fees will result in the termination of your paid services . \n",
+          "confidence": 0.932,
+          "gold": []
+        },
+        {
+          "text": "we can terminate your account or place your account on hold in order to protect you , netflix or our partners from identity theft or other fraudulent activity . \n",
+          "confidence": 0.918,
+          "gold": []
+        },
+        {
+          "text": "your failure to maintain accurate , complete , and up-to-date account information , including having an invalid or expired payment method on file , may result in your inability to access and use the services or uber 's termination of these terms with you . \n",
+          "confidence": 0.915,
+          "gold": []
+        },
+        {
+          "text": "reasons for evernote suspending or closing your account may include , without limitation : ( i ) breach or violation of these terms ( including the user guidelines ) or any separate agreement , ( ii ) an extended period of inactivity ( determined in evernote 's sole discretion ) , ( iii ) your nonpayment of any fees or other sums due evernote or any other party related to your use of the service , ( iv ) the discontinuance or material modification of the service ( or any part thereof ) or ( v ) unexpected technical or security issues or problems or extensive unsupported use . \n",
+          "confidence": 0.903,
+          "gold": []
+        },
+        {
+          "text": "uber may , but shall not be obligated to , review , monitor , or remove user content , at uber 's sole discretion and at any time and for any reason , without notice to you . \n",
+          "confidence": 0.867,
+          "gold": [
+            "Content removal"
+          ]
+        }
+      ],
+      "fn_examples": [
+        {
+          "text": "we can each end this contract anytime we want . \n",
+          "confidence": 0.013,
+          "predicted": []
+        },
+        {
+          "text": "you may terminate your duolingo account at any time by following the instructions available through the service . \n",
+          "confidence": 0.021,
+          "predicted": []
+        },
+        {
+          "text": "we may change , suspend or end any service , or change and modify prices prospectively in our discretion . \n",
+          "confidence": 0.183,
+          "predicted": [
+            "Unilateral change"
+          ]
+        },
+        {
+          "text": "we may change or discontinue any of our services . \n",
+          "confidence": 0.184,
+          "predicted": []
+        },
+        {
+          "text": "failure to meet these standards may result in ebay charging you additional fees , and/or limiting , restricting , suspending , or downgrading your seller account . \n",
+          "confidence": 0.42,
+          "predicted": []
+        }
+      ]
+    },
+    "Unilateral change": {
+      "support": 38,
+      "false_positives": 6,
+      "fp_on_fair_sentences": 5,
+      "false_negatives": 11,
+      "fp_examples": [
+        {
+          "text": "right to modify the service . \n",
+          "confidence": 0.814,
+          "gold": []
+        },
+        {
+          "text": "you understand that we may modify or adapt your content as it is distributed , syndicated , published , or broadcast by us and our partners and/or make changes to your content in order to adapt the content to different media . \n",
+          "confidence": 0.783,
+          "gold": []
+        },
+        {
+          "text": "to the extent allowed under law , these changes may be effective upon notice provided to you . \n",
+          "confidence": 0.781,
+          "gold": []
+        },
+        {
+          "text": "the types and extent of advertising by duolingo on the service are subject to change . \n",
+          "confidence": 0.746,
+          "gold": []
+        },
+        {
+          "text": "finally , you understand and agree that evernote , in performing the required technical steps to provide the service to our users , may make such changes to your content as are necessary to conform and adapt that content to the technical requirements of connecting networks , devices , services or media . \n",
+          "confidence": 0.729,
+          "gold": []
+        }
+      ],
+      "fn_examples": [
+        {
+          "text": "the changes will not be retroactive , and the most current version of the terms , which will always be at twitter.com/tos , will govern our relationship with you . \n",
+          "confidence": 0.058,
+          "predicted": []
+        },
+        {
+          "text": "we will try to notify you of material revisions , for example via a service notification or an email to the email associated with your account . \n",
+          "confidence": 0.089,
+          "predicted": []
+        },
+        {
+          "text": "if we make a significant change , we 'll notify you and , where required , seek your consent . \n",
+          "confidence": 0.143,
+          "predicted": []
+        },
+        {
+          "text": "we may take any of these actions at any time , and when we do , we will try to notify you beforehand , but this wo n't always be possible . \n",
+          "confidence": 0.15,
+          "predicted": []
+        },
+        {
+          "text": "linkedin reserves the right to limit your use of the services , including the number of your connections and your ability to contact other members . \n",
+          "confidence": 0.162,
+          "predicted": []
+        }
+      ]
+    },
+    "Content removal": {
+      "support": 13,
+      "false_positives": 10,
+      "fp_on_fair_sentences": 2,
+      "false_negatives": 3,
+      "fp_examples": [
+        {
+          "text": "duolingo may manage , regulate , control , modify , or eliminate virtual items at any time , with or without notice . \n",
+          "confidence": 0.877,
+          "gold": [
+            "Unilateral termination"
+          ]
+        },
+        {
+          "text": "duolingo may , in its sole discretion and at any time , update , change , suspend , make improvements to or discontinue any aspect of the service , temporarily or permanently . \n",
+          "confidence": 0.839,
+          "gold": [
+            "Unilateral termination",
+            "Unilateral change"
+          ]
+        },
+        {
+          "text": "if we believe , in our sole discretion , that any member of academia.edu or academia premium or other academia.edu paid services is in breach of our terms , or act outside of the letter or spirit of our terms , we reserve the right to add limitations to your access to www.academia.edu , up to and including terminating all access to www.academia.edu . \n",
+          "confidence": 0.829,
+          "gold": [
+            "Unilateral termination",
+            "Unilateral change"
+          ]
+        },
+        {
+          "text": "that means we may add or remove features , products , or functionalities , and we may also suspend or stop the services altogether . \n",
+          "confidence": 0.797,
+          "gold": [
+            "Unilateral termination",
+            "Unilateral change"
+          ]
+        },
+        {
+          "text": "\u2022 content that violates any of ebay 's policies may be deleted at ebay 's discretion . \n",
+          "confidence": 0.737,
+          "gold": []
+        }
+      ],
+      "fn_examples": [
+        {
+          "text": "your content in memories might become unavailable for any number of reasons , including things like an operational glitch or a decision on our end to terminate your account . \n",
+          "confidence": 0.227,
+          "predicted": []
+        },
+        {
+          "text": "if we find that any shared content in your account violates our terms of service ( including by violating another person 's intellectual property or privacy rights ) , we reserve the right to un-share or take down such content . \n",
+          "confidence": 0.413,
+          "predicted": []
+        },
+        {
+          "text": "amazon has the right but not the obligation to monitor and edit or remove any activity or content . \n",
+          "confidence": 0.423,
+          "predicted": []
+        }
+      ]
+    },
+    "Contract by using": {
+      "support": 23,
+      "false_positives": 0,
+      "fp_on_fair_sentences": 0,
+      "false_negatives": 11,
+      "fp_examples": [],
+      "fn_examples": [
+        {
+          "text": "we encourage you to give the privacy policy a careful look because , by using our services , you agree that your information may be collected and processed by snap group limited in the uk and snap inc. in the u.s. , as well as their affiliates , and transferred outside of the country in which you reside , including to countries that may not have the same data-protection laws as your country . \n",
+          "confidence": 0.01,
+          "predicted": []
+        },
+        {
+          "text": "you agree to comply with all of the above when accessing or using our services . \n",
+          "confidence": 0.03,
+          "predicted": []
+        },
+        {
+          "text": "by using any amazon service , you agree that the federal arbitration act , applicable federal law , and the laws of the state of washington , without regard to principles of conflict of laws , will govern these conditions of use and any dispute of any sort that might arise between you and amazon . \n",
+          "confidence": 0.108,
+          "predicted": [
+            "Choice of law"
+          ]
+        },
+        {
+          "text": "any revisions to these terms and conditions will become effective the earlier of ( i ) the end of such 7-day period or ( ii ) the first time you access or use the service after such changes . \n",
+          "confidence": 0.121,
+          "predicted": []
+        },
+        {
+          "text": "you understand that through your use of the services you consent to the collection and use ( as set forth in the privacy policy ) of this information , including the transfer of this information to the united states , ireland , and/or other countries for storage , processing and use by twitter and its affiliates . \n",
+          "confidence": 0.854,
+          "predicted": []
+        }
+      ]
+    },
+    "Choice of law": {
+      "support": 13,
+      "false_positives": 1,
+      "fp_on_fair_sentences": 1,
+      "false_negatives": 1,
+      "fp_examples": [
+        {
+          "text": "you and ebay agree that any claim or dispute at law or equity that has arisen , or may arise , between you and ebay ( including any claim or dispute between you and a third-party agent of ebay ) that relates in any way to or arises out of this or previous versions of the ebay user agreement , your use of or access to the services , the actions of ebay or its agents , or any products or services sold or purchased through the services , will be resolved in accordance with the provisions set forth in this legal disputes section . \n",
+          "confidence": 0.388,
+          "gold": []
+        }
+      ],
+      "fn_examples": [
+        {
+          "text": "in the unlikely event we end up in a legal dispute , we agree to resolve it in california courts ( using california law ) or dublin , ireland courts ( using irish law ) . \n",
+          "confidence": 0.263,
+          "predicted": []
+        }
+      ]
+    },
+    "Jurisdiction": {
+      "support": 16,
+      "false_positives": 0,
+      "fp_on_fair_sentences": 0,
+      "false_negatives": 1,
+      "fp_examples": [],
+      "fn_examples": [
+        {
+          "text": "in the unlikely event we end up in a legal dispute , we agree to resolve it in california courts ( using california law ) or dublin , ireland courts ( using irish law ) . \n",
+          "confidence": 0.956,
+          "predicted": []
+        }
+      ]
+    },
+    "Arbitration": {
+      "support": 7,
+      "false_positives": 4,
+      "fp_on_fair_sentences": 4,
+      "false_negatives": 1,
+      "fp_examples": [
+        {
+          "text": "if you are using the services on behalf of a business ( rather than for your personal use ) , you and snap group limited agree that to the extent permitted by law , all claims and disputes between us arising out of or relating to these terms or the use of the services will be finally settled under the lcia arbitration rules , which are incorporated by reference into this clause . \n",
+          "confidence": 0.962,
+          "gold": []
+        },
+        {
+          "text": "unless you are subject to the arbitration agreement set out below , and subject to any applicable laws , if a claim arises between you and evernote where the total value of such claim is less than us$ 10,000 , the party initiating the claim may elect to have the dispute resolved pursuant to a binding arbitration process that does not require attendance in person . \n",
+          "confidence": 0.945,
+          "gold": []
+        },
+        {
+          "text": "it also contains an agreement to arbitrate , which will , with limited exception , require you to submit claims you have against us or our agents to binding and final arbitration , unless you opt out of the agreement to arbitrate ( see legal disputes , section b ( `` agreement to arbitrate '' ) ) . \n",
+          "confidence": 0.919,
+          "gold": []
+        },
+        {
+          "text": "if such dispute has not been settled within sixty ( 60 ) days after a request for mediation has been submitted under such icc mediation rules , such dispute can be referred to and shall be exclusively and finally resolved by arbitration under the rules of arbitration of the international chamber of commerce ( `` icc arbitration rules '' ) . \n",
+          "confidence": 0.911,
+          "gold": []
+        }
+      ],
+      "fn_examples": [
+        {
+          "text": "any dispute , conflict , claim or controversy arising out of or broadly in connection with or relating to the services or these terms , including those relating to its validity , its construction or its enforceability ( any `` dispute '' ) shall be first mandatorily submitted to mediation proceedings under the international chamber of commerce mediation rules ( `` icc mediation rules '' ) . \n",
+          "confidence": 0.066,
+          "predicted": []
+        }
+      ]
+    }
+  },
+  "mixups": [
+    [
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "fair_flagged": 26,
+  "unfair_missed_entirely": 36,
+  "n_fair": 1435,
+  "n_unfair": 172
+}
