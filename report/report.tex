@@ -1,0 +1,194 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{booktabs,graphicx,hyperref,amsmath}
+\usepackage[numbers]{natbib}
+\graphicspath{{../results/figures/}}
+
+\title{T\&C Risk Analyser: Detecting Potentially Unfair Clauses in Terms of Service}
+\author{Shysta A}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Terms of service are rarely read, yet they often contain clauses that weaken
+consumer rights. We study sentence-level detection of eight types of potentially
+unfair clauses on the UNFAIR-ToS benchmark. A TF-IDF and logistic regression
+baseline reaches a macro-F1 of 0.693 over the unfair types. Fine-tuned
+transformers with a class-weighted loss and per-label decision thresholds do
+clearly better: DistilBERT reaches $0.790 \pm 0.017$ and LegalBERT
+$0.806 \pm 0.034$ (mean $\pm$ std over three seeds). Legal pretraining helps
+most on the governing-law and liability types, but the overall gap is within
+seed variance. We also compare against zero- and few-shot Claude, analyse the
+remaining errors, explain predictions with integrated gradients, and package
+the model in a web app that highlights risky clauses, explains them in plain
+English and gives a 0--100 risk score.
+\end{abstract}
+
+\section{Introduction}
+Online services ask users to accept long legal documents that almost nobody
+reads. Some clauses in them are \emph{potentially unfair} under EU consumer law,
+such as forced arbitration or the right to change the terms at any time
+\citep{lippi2019claudette}. Automatic detection can warn users before they
+agree. This project asks three questions: (1) how far does a simple lexical
+baseline get, (2) does domain-specific pretraining (LegalBERT) beat a general
+model (DistilBERT), and (3) how do instruction-following LLMs compare without
+task-specific training?
+
+\section{Data}
+We use UNFAIR-ToS from LexGLUE \citep{chalkidis2022lexglue}: 9{,}414 sentences
+from the terms of service of 50 platforms, labelled by legal experts with zero
+or more of eight types (Table~\ref{tab:results}). The official splits are
+train 5{,}532 / validation 2{,}275 / test 1{,}607. The task is heavily
+imbalanced: about 89\% of test sentences are fair, and the rarest type
+(Arbitration) has only 7 test examples. Figure~\ref{fig:labels} shows the
+label distribution.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.7\linewidth]{label_distribution.png}
+  \caption{Number of sentences per clause type.}
+  \label{fig:labels}
+\end{figure}
+
+\section{Methods}
+\paragraph{Evaluation.} Every model is scored by one shared module. The main
+metric is macro-F1 over the eight unfair types (a fair sentence has no
+positive label). We also report the LexGLUE convention, which adds a ``fair''
+class. Thresholds and model selection only ever use validation; test is scored
+once.
+
+\paragraph{Baseline.} TF-IDF (word 1--2-grams) with one-vs-rest logistic
+regression and balanced class weights.
+
+\paragraph{Fine-tuned transformers.} DistilBERT
+(\texttt{distilbert-base-uncased}) and LegalBERT
+(\texttt{nlpaueb/legal-bert-base-uncased}) \citep{chalkidis2020legalbert}
+with one sigmoid output per type. Because positives are rare, binary
+cross-entropy uses a per-type positive weight of
+$\sqrt{n_\text{neg}/n_\text{pos}}$. Training: 5 epochs, learning rate
+$3\times10^{-5}$, batch size 16, linear warm-up over 10\% of steps, maximum
+length 256 tokens. The epoch with the best validation macro-F1 is kept. After
+training, one decision threshold per type is chosen on validation from a grid
+of 0.02--0.98 and applied unchanged to test. Each model is trained with seeds
+42, 43 and 44.
+
+\paragraph{LLM comparison.} Claude Opus 5.5 labels batches of 20 test sentences
+and returns schema-constrained JSON. The prompt gives a one-line definition of
+each type. The few-shot variant adds two training examples per type and eight
+fair ones.
+
+\section{Results}
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+ & TF-IDF + LR & DistilBERT & LegalBERT \\
+\midrule
+Limitation of liability & 0.688 & $0.693 \pm 0.032$ & $\mathbf{0.752 \pm 0.021}$ \\
+Unilateral termination  & 0.708 & $0.752 \pm 0.022$ & $\mathbf{0.790 \pm 0.060}$ \\
+Unilateral change       & 0.629 & $0.731 \pm 0.027$ & $\mathbf{0.752 \pm 0.032}$ \\
+Content removal         & 0.462 & $\mathbf{0.725 \pm 0.035}$ & $0.698 \pm 0.085$ \\
+Contract by using       & 0.760 & $\mathbf{0.798 \pm 0.067}$ & $0.775 \pm 0.083$ \\
+Choice of law           & 0.857 & $0.851 \pm 0.075$ & $\mathbf{0.937 \pm 0.020}$ \\
+Jurisdiction            & 0.774 & $0.928 \pm 0.016$ & $\mathbf{0.958 \pm 0.018}$ \\
+Arbitration             & 0.667 & $\mathbf{0.843 \pm 0.087}$ & $0.788 \pm 0.076$ \\
+\midrule
+Macro precision & 0.602 & $0.819 \pm 0.009$ & $\mathbf{0.826 \pm 0.031}$ \\
+Macro recall    & \textbf{0.865} & $0.780 \pm 0.023$ & $0.807 \pm 0.033$ \\
+Macro-F1 (unfair types) & 0.693 & $0.790 \pm 0.017$ & $\mathbf{0.806 \pm 0.034}$ \\
+Macro-F1 (LexGLUE, with fair) & 0.724 & 0.811 & \textbf{0.826} \\
+\bottomrule
+\end{tabular}
+\caption{Test-set F1 per clause type and macro scores. Transformers: mean $\pm$
+std over three seeds.}
+\label{tab:results}
+\end{table}
+
+Both transformers beat the baseline by about 10 macro-F1 points, mainly through
+much higher precision: the baseline flags many fair sentences that share
+vocabulary with unfair ones. LegalBERT is best on six of eight types and gains
+most on Choice of law (+0.09) and Limitation of liability (+0.06), which use
+formal legal phrasing. Its overall lead over DistilBERT (0.016) is smaller than
+its seed standard deviation (0.034), so with three seeds we cannot claim legal
+pretraining is clearly better overall. Tuning thresholds per type matters:
+with a fixed 0.5 threshold, macro-F1 drops to 0.774 (DistilBERT) and 0.767
+(LegalBERT).
+
+\paragraph{LLMs.} The zero- and few-shot Claude results are produced by
+\texttt{src/llm\_classify.py} and added to \texttt{results/comparison.csv};
+they are left out of this draft until the run is complete.
+
+\section{Error analysis}
+On test, LegalBERT (seed 42) wrongly flags 26 of 1{,}435 fair sentences and
+misses 36 of 172 unfair ones entirely. Mix-ups between unfair types are rare
+(Figure~\ref{fig:confusions}); the largest is Unilateral change predicted as
+Content removal (4). Content removal has the most false positives (10), and
+most of them are sentences where the provider may ``modify or eliminate''
+features, items or the service itself, which annotators labelled as
+termination or change rather than removal of user content. Several Unilateral
+termination false positives describe closing an account for a stated reason
+(unpaid fees, fraud), which annotators judged fair; the model reacts to the
+verb rather than the justification. Contract by using has no false positives
+but 11 false negatives: ``by using our services, you agree'' often appears
+inside a sentence whose main point is something else (privacy, arbitration),
+and the model then predicts only that other type.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.62\linewidth]{legalbert_confusions.png}
+  \caption{Test sentences whose gold type (row) was predicted as a different type (column).}
+  \label{fig:confusions}
+\end{figure}
+
+\section{Explanations and application}
+To show \emph{why} a sentence was flagged we use layer integrated gradients
+(Captum) on the embedding layer, against a padding baseline, and merge word
+pieces into words. The highest-attributed words are usually the expected
+legal cues, e.g.\ \emph{arbitration, binding, dispute} for Arbitration and
+\emph{laws, governed, state} for Choice of law.
+
+The analyser splits a policy into sentences, applies LegalBERT with the tuned
+thresholds, and returns each flagged clause with a plain-English meaning, a
+practical tip and its trigger words. The risk score sums a severity weight per
+clause type found (Arbitration 25; Unilateral change, Unilateral termination
+and Limitation of liability 20; Content removal and Jurisdiction 15; Choice of
+law and Contract by using 10), scaled by the model's confidence, capped at 100,
+and banded into Low ($<25$), Medium ($<55$) and High. The weights are a design
+choice, not learned. A Flask web app with a vanilla JavaScript page highlights
+the flagged sentences in the original text and stores past analyses in SQLite.
+
+\section{Limitations}
+The data covers 50 English-language services and EU law, and sentences are
+judged in isolation, so context from neighbouring clauses is lost. Some types
+have very few test examples, so their scores are noisy. The risk score's
+weights are hand-set. The tool is not legal advice.
+
+\section{Conclusion}
+Fine-tuned transformers with class-weighted loss and tuned thresholds detect
+potentially unfair clauses far better than a lexical baseline. LegalBERT gives
+the best mean score, though not by a margin larger than seed variance. The
+model is fast enough to analyse a full policy in seconds on a laptop, and its
+predictions can be explained at the word level.
+
+\bibliographystyle{plainnat}
+\begin{thebibliography}{3}
+\bibitem[Lippi et~al.(2019)]{lippi2019claudette}
+M.~Lippi, P.~Pa{\l}ka, G.~Contissa, F.~Lagioia, H.-W. Micklitz, G.~Sartor and P.~Torroni.
+\newblock CLAUDETTE: an automated detector of potentially unfair clauses in online terms of service.
+\newblock \emph{Artificial Intelligence and Law}, 27:117--139, 2019.
+
+\bibitem[Chalkidis et~al.(2020)]{chalkidis2020legalbert}
+I.~Chalkidis, M.~Fergadiotis, P.~Malakasiotis, N.~Aletras and I.~Androutsopoulos.
+\newblock LEGAL-BERT: The muppets straight out of law school.
+\newblock In \emph{Findings of EMNLP}, 2020.
+
+\bibitem[Chalkidis et~al.(2022)]{chalkidis2022lexglue}
+I.~Chalkidis, A.~Jana, D.~Hartung, M.~Bommarito, I.~Androutsopoulos, D.~M. Katz and N.~Aletras.
+\newblock LexGLUE: A benchmark dataset for legal language understanding in English.
+\newblock In \emph{Proceedings of ACL}, 2022.
+\end{thebibliography}
+
+\end{document}
