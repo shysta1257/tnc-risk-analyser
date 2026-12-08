@@ -19,3 +19,6 @@ torch>=2.5
 
 # Phase 4: LLM comparison
 anthropic>=2.17
+
+# Phase 5: word attributions
+captum>=0.8

@@ -77,7 +77,8 @@ class Analyser:
             out.append(torch.sigmoid(self.model(**enc).logits).float().cpu())
         return torch.cat(out) if out else torch.zeros(0, len(self.names))
 
-    def analyse(self, text: str) -> dict:
+    def analyse(self, text: str, explain: bool = True) -> dict:
+        from src.explain import top_words, word_attributions
         sentences = split_sentences(text)
         p = self.probs(sentences)
         flags, best = [], {}
@@ -85,7 +86,8 @@ class Analyser:
             hits = [(n, float(row[j])) for j, n in enumerate(self.names) if row[j] >= self.thresholds[j]]
             if hits:
                 flags.append({"sentence": s, "types": [
-                    {"type": n, "confidence": round(c, 3), "meaning": CLAUSES[n][0], "advice": CLAUSES[n][1]}
+                    {"type": n, "confidence": round(c, 3), "meaning": CLAUSES[n][0], "advice": CLAUSES[n][1],
+                     "key_words": top_words(word_attributions(self, s, n)) if explain else []}
                     for n, c in hits]})
                 for n, c in hits:
                     best[n] = max(best.get(n, 0.0), c)
@@ -102,6 +104,8 @@ def print_report(r: dict) -> None:
         print(f"> {f['sentence']}")
         for t in f["types"]:
             print(f"  [{t['type']}, {t['confidence']:.0%}] {t['meaning']}\n    Tip: {t['advice']}")
+            if t["key_words"]:
+                print(f"    Triggered by: {', '.join(t['key_words'])}")
         print()
     print("Not legal advice.")
 
