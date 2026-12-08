@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>T&amp;C Risk Analyser</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>T&amp;C Risk Analyser</h1>
+    <p>Paste a terms of service or privacy policy to see its risky clauses in plain English.</p>
+  </header>
+
+  <main>
+    <section class="input">
+      <textarea id="text" placeholder="Paste the policy text here..."></textarea>
+      <div class="actions">
+        <label class="file">Upload .txt<input type="file" id="file" accept=".txt,text/plain"></label>
+        <label><input type="checkbox" id="explain" checked> Show trigger words (slower)</label>
+        <button id="go">Analyse</button>
+      </div>
+      <p id="status" role="status"></p>
+    </section>
+
+    <section id="result" hidden>
+      <div class="score">
+        <div id="gauge"><span id="score-num"></span><small>/100</small></div>
+        <div>
+          <h2 id="level"></h2>
+          <p id="summary"></p>
+          <ul id="types"></ul>
+        </div>
+      </div>
+      <div class="columns">
+        <div>
+          <h3>Flagged clauses</h3>
+          <div id="flags"></div>
+        </div>
+        <div>
+          <h3>Full text</h3>
+          <div id="doc"></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h3>History</h3>
+      <ul id="history"></ul>
+    </section>
+  </main>
+
+  <footer>Not legal advice. Model: LegalBERT fine-tuned on UNFAIR-ToS.</footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -25,3 +25,6 @@ captum>=0.8
 
 # Tests
 pytest>=8
+
+# Phase 6: web app
+flask>=3
